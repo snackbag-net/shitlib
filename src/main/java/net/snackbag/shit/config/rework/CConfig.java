@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public abstract class CConfig {
-    private final CMap categories = new CMap(new LinkedHashMap<>());
+    private final CMap categories = new CMap();
 
     protected <T extends CValue<?>> T register(CCategory category, T value) {
         categories.map()

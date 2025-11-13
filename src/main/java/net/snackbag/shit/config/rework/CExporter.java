@@ -30,13 +30,41 @@ public class CExporter {
     }
 
     private static Path getConfigDir() {
-        return FabricLoader.getInstance().getConfigDir().toAbsolutePath(); //TODO: get rid of ModLoader depending code ()
+        return FabricLoader.getInstance().getConfigDir().toAbsolutePath(); //TODO: get rid of ModLoader depending codedummy methods
+    }
+
+    public static boolean reload(CMap config, String fileName, Format format) {
+        return load(config, fileName, format).equals(config) && save(config, fileName, format);
+    }
+
+    public static CMap load(CMap defaults, String fileName, Format format) {
+        fileName += format.extension();
+        Path inputPath = getConfigDir().resolve(fileName);
+
+        if (!Files.exists(inputPath)) {
+            System.out.println("Config file " + fileName + " not found, creating new one.");
+            save(defaults, fileName, format);
+            return new CMap();
+        }
+
+        try {
+            String content = Files.readString(inputPath);
+
+            if (format == Format.JSON5) {
+                // TODO: return CMap from parsed JSON5
+            } else if (format == Format.TOML) {
+                // TODO: return CMap from parsed TOML
+            }
+
+            return defaults;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return defaults;
+        }
     }
 
     public static boolean save(CMap config, String fileName, Format format){
-        if (!fileName.endsWith(format.extension())) {
-            fileName += format.extension();
-        }
+        fileName += format.extension();
 
         Path outputPath = getConfigDir().resolve(fileName);
         try {
