@@ -30,7 +30,7 @@ public class CExporter {
     }
 
     private static Path getConfigDir() {
-        return FabricLoader.getInstance().getConfigDir().toAbsolutePath(); //TODO: get rid of ModLoader depending codedummy methods
+        return FabricLoader.getInstance().getConfigDir().toAbsolutePath(); //TODO: get rid of ModLoader depending code
     }
 
     public static boolean reload(CMap config, String fileName, Format format) {
