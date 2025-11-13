@@ -2,7 +2,6 @@ package net.snackbag.shit.config.rework.utils;
 
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
-import net.snackbag.tt20.util.RegistryIndex;
 
 import java.util.*;
 

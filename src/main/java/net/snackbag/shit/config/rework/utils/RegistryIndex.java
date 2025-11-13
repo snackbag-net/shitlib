@@ -1,5 +1,7 @@
 package net.snackbag.shit.config.rework.utils;
 
+//? if >=1.20.1 {
+
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.util.Identifier;

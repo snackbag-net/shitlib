@@ -5,7 +5,6 @@ import net.snackbag.shit.config.rework.utils.CCategory;
 import net.snackbag.shit.config.rework.utils.CMap;
 import org.jetbrains.annotations.NotNull;
 
-import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -31,9 +30,7 @@ public abstract class CConfig {
 
     protected abstract @NotNull CExporter.Format getFormat();
 
-    protected abstract @NotNull Path getConfigDir();
-
-    public void reload() {
-        new CExporter(getConfigDir()).export(getFormat(), categories, getFileName());
+    public boolean reload() {
+        return CExporter.save(categories, getFileName(), getFormat());
     }
 }

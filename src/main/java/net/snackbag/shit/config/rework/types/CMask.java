@@ -1,8 +1,7 @@
 package net.snackbag.shit.config.rework.types;
 
-import net.minecraft.registry.Registries;
-import net.snackbag.tt20.config.rework.utils.Mask;
-import net.snackbag.tt20.config.rework.utils.MaskType;
+import net.snackbag.shit.config.rework.utils.Mask;
+import net.snackbag.shit.config.rework.utils.MaskType;
 
 import java.util.List;
 
